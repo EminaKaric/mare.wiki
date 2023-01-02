@@ -4,8 +4,8 @@ You can write a DLL and FIM.MARE will call the appropriate entry point in your D
 
 Under the [Management Agent](Structure-of-the-configuration-file) element, you can specify the name of your own DLL that is to be called.
 
-No conditions are applied to this type of deprovisioning rule.
+No conditions or default actions are applied to this type of deprovisioning rule.
 
 ```xml
-<DeprovisionRule DefaultAction="Disconnect" xsi:type="DeprovisionRuleCode" />
+<DeprovisionRule xsi:type="DeprovisionRuleCode" />
 ```
