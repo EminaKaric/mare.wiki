@@ -1,9 +1,6 @@
-A deprovisioning rule is a description of what, and optionally under what conditions, a connector should be deprovisioned. .
+A deprovisioning rule is a description of what, and optionally under what conditions, a connector should be deprovisioned. 
 
-
-During transition from source to target, source values are converted to strings to be able to apply any [transforms](Transforms). It is the responsibility of the [transform](Transforms) rules to make sure that the value handed to the target value corresponds to the datatype (or can be converted to the target datatype).
-
-You can have several rules with the same name and use [conditions|Conditions] to determine which rule is applied to specific objects.
+It's possible to have several rules with the same name and use [conditions|Conditions] to determine which rule is applied to specific objects.
 
 Configuration based deprovisioning rules consists of a list of deprovisioning options, each of which can have different conditions and actions. 
 
