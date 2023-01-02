@@ -33,6 +33,6 @@ Each rule is linked to a Management Agent and you can have many deprovisioning o
 * _Conditions_: [Conditions](Conditions) can be complex, and are descibed in depth in the corresponding section
 
 Rule type is specified using the 'xsi:type' attribute and can be one of the following -
-* [DeprovisioningRule](_this_)
+* _DeprovisioningRule (this)_
 * [DeprovisioningRuleCode](DeprovisioningRuleCode)
 
