@@ -1,8 +1,6 @@
 A deprovisioning rule is a description of what, and optionally under what conditions, a connector should be deprovisioned. 
 
-It's possible to have several rules with the same name and use [conditions|Conditions] to determine which rule is applied to specific objects.
-
-Configuration based deprovisioning rules consists of a list of deprovisioning options, each of which can have different conditions and actions. 
+Configuration based deprovisioning rules consists of a list of deprovisioning options, each of which can have different conditions and actions. [conditions|Conditions] are used to determine what objects a specific deprovisioning option is applied to.
 
 A typical rule might look like this. Deprovisioning rules have the following attributes:
 * _DefaultAction_ (One of Disconnect, ExplicitDisconnnect or Delete): The value is used as a default action if none of the options has conditions which evaluate to true.
@@ -22,12 +20,14 @@ A typical rule might look like this. Deprovisioning rules have the following att
 </DeprovisionRule>
 ```
 
-Each rule is linked to a Management Agent and you can have many deprovisioning options under the deprovisioning rule for each MA. Each deprovisioning option must have these attributes
+A rule is linked to a Management Agent and you can have many _deprovisioning options_ under the deprovisioning rule for each MA. Each deprovisioning option must have these attributes
 
-* _Name_ (required: used as the name of the flow rule specified in the Synchronization Service Manager)
+* _Name_ (required: can be used to clarify the intent for the rule and will show in trace)
 * _Action_ ( required, on of Disconnect, ExplicitDisconnect, Delete)
-* _Description_ (required: see below)
-* _Conditions_: [Conditions](Conditions) can be complex, and are descibed in depth in the corresponding section
+* _Description_ (optional: can be used for longer intent documentation of purpose for the rule)
+
+Additionally the element Conditions should be present
+* _Conditions_: [Conditions](Conditions) can be complex, and are described in depth in the corresponding section. The conditions determine what objects to apply the action to. 
 
 Rule type is specified using the 'xsi:type' attribute and can be one of the following -
 * _DeprovisioningRule (this)_
