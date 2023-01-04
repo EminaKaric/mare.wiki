@@ -10,11 +10,11 @@ A typical rule might look like this. Deprovisioning rules have the following att
 <DeprovisionRule xsi:type="DeprovisionRule" DefaultAction="Disconnect">
   <Option Name="Rule name" Action="Disconnect" Description="" >
     <Conditions Operator="Or">
-        <Condition xsi:type="ObjectClassMatch" Pattern="^person$" Source="CSEntry"/>
-        <Condition xsi:type="SubCondition" Operator="And">
-            <Condition xsi:type="" Pattern="" Source="CSEntry"/>
-            <Condition xsi:type="" Pattern="" Source="CSEntry"/>
-        </Condition>
+      <Condition xsi:type="ObjectClassMatch" Source="CSEntry" Target="MVEntry" Pattern="^person" />
+      <Condition xsi:type="SubCondition" Operator="And">
+        <Condition xsi:type="SourceValueMatch" Source="MVEntry" AttributeName="company" Pattern="^Sales|Purchase$" />
+        <Condition xsi:type="SourceValueMatch" Source="MVEntry" AttributeName="city" Pattern="^Beijing|New York$" />
+      </Condition>
     </Conditions>
   </Option>
 </DeprovisionRule>
